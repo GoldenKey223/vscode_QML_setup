@@ -1,61 +1,39 @@
-# visual studio code QML setup
+# VS Code QML Setup
 
-This is a simple Qt 6 project that demonstrates how to set up a C++ and QML application using CMake.
+This is a simple Qt 6 project that demonstrates how to set up a C++ and QML application using CMake and Visual Studio Code.
+
+## Prerequisites
+
+Before building the project, ensure that you have installed Qt 6 and set the `QTDIR` environment variable to your Qt installation path.
+
+Your QTDIR should be something like `C:\Qt\6.10.2\msvc2022_64` since we are using msvc.
 
 ## Building the Project
 
-This project uses CMake presets to configure the build.
+This project uses CMake Presets for a simplified build experience. Generator is set to "Visual Studio 18 2026"
 
-### Generator Issue
-
-The `CMakePresets.json` file is configured to use a specific CMake generator. The default generator is `Visual Studio 18 2026`. If you encounter issues with the current generator, you can find a list of available generators by running `cmake --help`.
-
-The original `CMakePresets.json` was configured to use the `Ninja` generator. This failed because the `ninja.exe` executable was not in the system's `PATH`. The preset has been updated to use the `Visual Studio 18 2026` generator.
-
-### Building with the Debug Preset
-
-To build the project for debugging, use the following commands from the root of the project:
+### Preset
 
 ```bash
-# Configure the project using the preset
-cmake --preset qt-msvc-debug
-
-# Build the project
-cmake --build --preset qt-msvc-debug
+cmake --preset msvc
 ```
 
-The debug executable will be located at `build/qt-msvc-debug/Debug/hello_world.exe`.
+### Build
 
-### Building with the Release Preset
+To build the project, use one of the corresponding build presets:
 
-To build the project for release, use the following commands from the root of the project:
+-   **MSVC (Debug):** `cmake --build build --config debug`
+-   **MSVC (Release):** `cmake --build build --config release`
+
+### Install
+
+After building, you can install the project. The installation directory is configured in the presets.
+
+-   **MSVC (Debug):** `cmake --install build --config debug`
+-   **MSVC (Release):** `cmake --install build --config release`
+
+## Running the Application
 
 ```bash
-# Configure the project using the preset
-cmake --preset qt-msvc-release
-
-# Build the project
-cmake --build --preset qt-msvc-release
+./install/bin/hello_world.exe
 ```
-
-The release executable will be located at `build/qt-msvc-release/Release/hello_world.exe`.
-
-## Installing the Project
-
-After building the project, you can install it by running the appropriate command from the project's root directory.
-
-### Installing the Debug Build
-
-```bash
-cmake --install build/qt-msvc-debug --config Debug
-```
-
-This will install the application and its dependencies to the `install` directory.
-
-### Installing the Release Build
-
-```bash
-cmake --install build/qt-msvc-release --config Release
-```
-
-This will also install the application and its dependencies to the `install` directory.

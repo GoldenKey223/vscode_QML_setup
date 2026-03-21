@@ -2,47 +2,24 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "qt-msvc-base",
-      "hidden": true,
+      "name": "msvc",
       "generator": "Visual Studio 18 2026",
-      "binaryDir": "${sourceDir}/build/${presetName}",
+      "binaryDir": "${sourceDir}/build",
       "architecture": {
         "value": "x64",
         "strategy": "external"
       },
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe",
-        "CMAKE_PREFIX_PATH": "$env{QTDIR}"
+        "CMAKE_PREFIX_PATH": "$env{QTDIR}",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
       }
-    },
-    {
-      "name": "qt-msvc-debug",
-      "displayName": "Qt 6 MSVC 2022 (Debug)",
-      "description": "Debug build using MSVC and Qt from QTDIR",
-      "inherits": "qt-msvc-base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
-    },
-    {
-      "name": "qt-msvc-release",
-      "displayName": "Qt 6 MSVC 2022 (Release)",
-      "description": "Release build using MSVC and Qt from QTDIR",
-      "inherits": "qt-msvc-base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    }
-  ],
-  "buildPresets": [
-    {
-      "name": "qt-msvc-debug",
-      "configurePreset": "qt-msvc-debug"
-    },
-    {
-      "name": "qt-msvc-release",
-      "configurePreset": "qt-msvc-release"
     }
   ]
 }

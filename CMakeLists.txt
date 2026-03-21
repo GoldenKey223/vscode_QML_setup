@@ -34,8 +34,6 @@ target_link_libraries(${PROJECT_NAME}
         Qt6::Quick
 )
 
-set(CMAKE_INSTALL_PREFIX "${PROJECT_SOURCE_DIR}/install")
-
 install(TARGETS ${PROJECT_NAME}
     RUNTIME DESTINATION bin
 )
