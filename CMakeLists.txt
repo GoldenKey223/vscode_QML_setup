@@ -23,7 +23,7 @@ qt_add_qml_module(${PROJECT_NAME}
 )
 
 if (MSVC)
-    target_sources(hello_world PRIVATE qt6.natvis)
+    target_sources(${PROJECT_NAME} PRIVATE qt6.natvis)
 endif()
 
 target_link_libraries(${PROJECT_NAME}
