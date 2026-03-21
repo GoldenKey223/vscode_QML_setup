@@ -15,7 +15,9 @@ int main(int argc, char *argv[])
         },
         Qt::QueuedConnection);
     
+    // const QUrl url(u"qrc:/<your URI value from qt_add_qml_module in CMakeLists.txt>/<name of your qml file>)
     const QUrl url(u"qrc:/hello_world/main.qml"_qs);
+    
     engine.load(url);
 
     return app.exec();
